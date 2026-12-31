@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz cumpleaños, Natalia — Una carta con amor</title>
+  <meta
+    name="description"
+    content="Una carta editorial en papel cálido para celebrar el cumpleaños de Natalia, con amor, deseos para todo lo que construiremos juntos y alegría junto a su familia."
+  />
+
+  <!-- Open Graph para vista previa bonita al compartir por WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Feliz cumpleaños, Natalia" />
+  <meta
+    property="og:description"
+    content="Una pequeña edición en papel para celebrar tu vida, tu luz y todo lo hermoso que vamos a construir juntos."
+  />
+  <meta
+    property="og:image"
+    content="https://oscarlugocar-lang.github.io/feliz-cumpleanos-natalia/assets/natalia.jpg"
+  />
+  <meta name="theme-color" content="#E8DFD0" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%239E3E3B'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23F4DDD6' stroke-opacity='0.5' stroke-width='1.5'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='28' fill='%23FAF5EB'%3EN%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Tipografías editoriales y caligráficas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Hilo sutil de progreso de lectura -->
+  <div class="reading-thread" aria-hidden="true">
+    <div class="reading-thread__bar" id="readingProgress"></div>
+  </div>
+
+  <!-- Capa sutil de textura orgánica de papel (SVG filter) -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="paperGrain">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.82"
+          numOctaves="4"
+          stitchTiles="stitch"
+        />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Lienzo para pétalos de papel dorado al abrir el sello -->
+  <canvas id="petalCanvas" class="petal-canvas" aria-hidden="true"></canvas>
+
+  <main class="desk-surface">
+    <div class="paper-stack">
+      <article class="paper-sheet" aria-labelledby="main-title">
+        <div class="paper-sheet__grain" aria-hidden="true"></div>
+        <div class="paper-sheet__inner">
+          <!-- Folio superior estilo edición impresa -->
+          <header class="masthead">
+            <div class="folio-bar" aria-label="Encabezado de edición">
+              <span class="folio-bar__item">Edición Especial</span>
+              <span class="folio-bar__dot" aria-hidden="true">·</span>
+              <span class="folio-bar__item folio-bar__item--center">Carta de Cumpleaños</span>
+              <span class="folio-bar__dot folio-bar__dot--second" aria-hidden="true">·</span>
+              <span class="folio-bar__item folio-bar__item--last">Para Natalia</span>
+            </div>
+
+            <div class="masthead__botanical" aria-hidden="true">
+              <svg viewBox="0 0 180 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M14 26C48 26 70 22 90 14C110 22 132 26 166 26"
+                  stroke="#9C8B76"
+                  stroke-width="0.9"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M90 14C90 8 93 4 90 2C87 4 90 8 90 14Z"
+                  fill="#9E3E3B"
+                  fill-opacity="0.72"
+                />
+                <path
+                  d="M72 20C67 14 59 13 55 16C60 20 67 21 72 20Z"
+                  stroke="#5F6D56"
+                  stroke-width="0.95"
+                  fill="#5F6D56"
+                  fill-opacity="0.16"
+                />
+                <path
+                  d="M108 20C113 14 121 13 125 16C120 20 113 21 108 20Z"
+                  stroke="#5F6D56"
+                  stroke-width="0.95"
+                  fill="#5F6D56"
+                  fill-opacity="0.16"
+                />
+                <path
+                  d="M52 24C47 20 40 20 36 23C41 26 47 26 52 24Z"
+                  stroke="#5F6D56"
+                  stroke-width="0.85"
+                  fill="#5F6D56"
+                  fill-opacity="0.12"
+                />
+                <path
+                  d="M128 24C133 20 140 20 144 23C139 26 133 26 128 24Z"
+                  stroke="#5F6D56"
+                  stroke-width="0.85"
+                  fill="#5F6D56"
+                  fill-opacity="0.12"
+                />
+                <circle cx="83" cy="12" r="1.4" fill="#C68B45" />
+                <circle cx="97" cy="12" r="1.4" fill="#C68B45" />
+                <circle cx="90" cy="24" r="1.6" fill="#9E3E3B" fill-opacity="0.65" />
+              </svg>
+            </div>
+
+            <h1 id="main-title" class="masthead__title">
+              <span class="masthead__kicker">Feliz cumpleaños,</span>
+              <em class="masthead__name">Natalia</em>
+            </h1>
+
+            <p class="masthead__deck">
+              Una hoja escrita con calma y con amor para celebrar tu vida, tu luz
+              y todo lo hermoso que apenas estamos empezando a construir juntos.
+            </p>
+          </header>
+
+          <!-- Fotografía impresa y montada con cinta washi -->
+          <figure class="photo-mount reveal" id="photoMount">
+            <div class="photo-mount__frame">
+              <span class="washi-tape washi-tape--left" aria-hidden="true"></span>
+              <span class="washi-tape washi-tape--right" aria-hidden="true"></span>
+
+              <button
+                type="button"
+                class="photo-mount__button"
+                id="openLightboxBtn"
+                aria-label="Ver nuestra fotografía en grande"
+              >
+                <img
+                  src="assets/natalia.jpg"
+                  alt="Natalia y yo sonriendo juntos bajo la luz dorada del atardecer"
+                  class="photo-mount__img"
+                  width="576"
+                  height="430"
+                />
+                <span class="photo-mount__vignette" aria-hidden="true"></span>
+              </button>
+
+              <figcaption class="photo-mount__caption">
+                <span class="photo-mount__handwriting">
+                  Bajo nuestra luz dorada — contigo cada instante brilla distinto.
+                </span>
+                <span class="photo-mount__hint">Toca la foto para verla de cerca</span>
+              </figcaption>
+            </div>
+          </figure>
+
+          <!-- Cuerpo editorial de la carta -->
+          <section class="letter-body" aria-label="Carta de cumpleaños">
+            <p class="letter-paragraph letter-paragraph--opening reveal">
+              Hoy el día tiene una calidez distinta porque celebra tu llegada a este mundo,
+              y yo no quería dejar pasar la oportunidad de escribirte algo que puedas guardar
+              y releer cuando quieras. Hay personas que pasan por la vida haciendo ruido, y
+              hay personas como tú, Natalia, que transforman el aire con una sonrisa, con su
+              forma tan genuina de sentir y con esa luz propia que hace que todo a tu alrededor
+              se sienta más bonito y más real.
+            </p>
+
+            <div class="section-block reveal">
+              <p class="section-eyebrow">I · Lo que celebro de ti</p>
+              <h2 class="section-heading">Tu forma de iluminar los días</h2>
+              <p class="letter-paragraph">
+                Me encanta la manera en que disfrutas los momentos sencillos, cómo tus ojos se
+                iluminan cuando hablas de lo que sueñas y esa energía tan dulce y firme a la vez
+                que llevas contigo. Celebrar tu cumpleaños es celebrar cada detalle que te hace
+                única: tu nobleza, tu risa, tu fuerza y la paz tan bonita que encuentro cuando
+                estoy a tu lado.
+              </p>
+              <p class="letter-paragraph">
+                Deseo con todo mi corazón que este nuevo año te abrace con tranquilidad, con
+                salud, con alegrías inesperadas y con la certeza permanente de que eres
+                profundamente querida y admirada.
+              </p>
+            </div>
+
+            <blockquote class="pull-quote reveal">
+              <span class="pull-quote__ornament" aria-hidden="true">❦</span>
+              <p class="pull-quote__text">
+                Que la vida te devuelva multiplicado todo el cariño que entregas, y que cada
+                paso que demos juntos nos encuentre más felices que ayer.
+              </p>
+            </blockquote>
+
+            <div class="section-block reveal">
+              <p class="section-eyebrow">II · Nuestro horizonte</p>
+              <h2 class="section-heading">Todo lo que vamos a construir juntos</h2>
+              <p class="letter-paragraph">
+                Si hay un deseo que guardo con especial ilusión para este capítulo que comienza,
+                es que construyamos muchísimo juntos. Que sigamos soñando en grande y también
+                cuidando lo pequeño: los proyectos que nos emocionan, las conversaciones largas,
+                los viajes por descubrir, las metas compartidas y ese hogar emocional donde
+                siempre podamos volver con confianza.
+              </p>
+              <p class="letter-paragraph">
+                Quiero ser equipo contigo en cada etapa, celebrar tus logros como si fueran
+                míos, sostenerte cuando haga falta y seguir levantando —día a día, con paciencia,
+                risas y amor— una historia bonita, sólida y llena de propósito. Lo más lindo
+                de mirar hacia adelante es saber que quiero caminar ese futuro de tu mano.
+              </p>
+            </div>
+
+            <div class="section-block reveal">
+              <p class="section-eyebrow">III · Tu raíz y tu alegría</p>
+              <h2 class="section-heading">Que hoy disfrutes al máximo con tu familia</h2>
+              <p class="letter-paragraph">
+                Y en este día tan tuyo, deseo sobre todo que lo disfrutes inmensamente junto a
+                tu familia. Que no falten los abrazos largos, las risas alrededor de la mesa,
+                las historias compartidas ni el cariño sincero de quienes te han visto crecer
+                y te aman desde siempre.
+              </p>
+              <p class="letter-paragraph">
+                Déjate consentir, celebra cada segundo con los tuyos, sopla las velas con el
+                corazón lleno de sueños y guarda en la memoria la dicha de estar rodeada de
+                tanto amor.
+              </p>
+            </div>
+          </section>
+
+          <!-- Separador tipográfico -->
+          <div class="editorial-divider reveal" aria-hidden="true">
+            <span class="editorial-divider__line"></span>
+            <span class="editorial-divider__mark">✦</span>
+            <span class="editorial-divider__line"></span>
+          </div>
+
+          <!-- Tres notas dobladas interactivas -->
+          <section class="wishes-section reveal" aria-labelledby="wishes-heading">
+            <div class="wishes-section__header">
+              <p class="section-eyebrow">Pequeños recuerdos en papel</p>
+              <h2 id="wishes-heading" class="section-heading">Tres deseos doblados para ti</h2>
+              <p class="wishes-section__sub">
+                Toca cada nota para desdoblarla y leer un deseo especial para tu nuevo año.
+              </p>
+            </div>
+
+            <div class="folded-notes">
+              <button
+                type="button"
+                class="folded-note"
+                id="wishNote1"
+                aria-expanded="false"
+                data-wish="1"
+              >
+                <span class="folded-note__corner" aria-hidden="true"></span>
+                <span class="folded-note__top">
+                  <span class="folded-note__num">01</span>
+                  <span class="folded-note__status">Abrir nota</span>
+                </span>
+                <span class="folded-note__title">Por tu felicidad</span>
+                <span class="folded-note__content">
+                  Que este año te traiga mañanas serenas, sueños cumplidos, risas que duren
+                  horas y la alegría de sentirte siempre valorada, cuidada y profundamente amada.
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="folded-note"
+                id="wishNote2"
+                aria-expanded="false"
+                data-wish="2"
+              >
+                <span class="folded-note__corner" aria-hidden="true"></span>
+                <span class="folded-note__top">
+                  <span class="folded-note__num">02</span>
+                  <span class="folded-note__status">Abrir nota</span>
+                </span>
+                <span class="folded-note__title">Por lo que construiremos</span>
+                <span class="folded-note__content">
+                  Por cada proyecto, aventura, aprendizaje y sueño que levantaremos juntos.
+                  Que nunca nos falten ganas, complicidad ni amor para crear una vida maravillosa.
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="folded-note"
+                id="wishNote3"
+                aria-expanded="false"
+                data-wish="3"
+              >
+                <span class="folded-note__corner" aria-hidden="true"></span>
+                <span class="folded-note__top">
+                  <span class="folded-note__num">03</span>
+                  <span class="folded-note__status">Abrir nota</span>
+                </span>
+                <span class="folded-note__title">Por tu familia</span>
+                <span class="folded-note__content">
+                  Que hoy celebres rodeada de abrazos sinceros y alegría junto a los tuyos, y
+                  que la vida siga llenando a tu familia de salud, unión y momentos inolvidables.
+                </span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Firma y sello de lacre interactivo -->
+          <footer class="letter-closing reveal">
+            <p class="letter-closing__farewell">
+              Feliz vuelta al sol, Natalia. Gracias por hacer mis días más bonitos solo con
+              ser tú.
+            </p>
+
+            <div class="signature-block">
+              <span class="signature-block__label">Con todo mi amor,</span>
+              <span class="signature-block__script">Siempre para ti ♡</span>
+            </div>
+
+            <div class="seal-area">
+              <button
+                type="button"
+                class="wax-seal"
+                id="waxSealBtn"
+                aria-expanded="false"
+                aria-controls="postscriptCard"
+              >
+                <span class="wax-seal__disc" aria-hidden="true">
+                  <svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <radialGradient id="waxGrad" cx="35%" cy="30%" r="72%">
+                        <stop offset="0%" stop-color="#C2554F" />
+                        <stop offset="55%" stop-color="#9A3633" />
+                        <stop offset="100%" stop-color="#6F201E" />
+                      </radialGradient>
+                    </defs>
+                    <!-- Forma orgánica irregular de lacre artesanal -->
+                    <path
+                      d="M55 4 C69 3, 84 9, 94 20 C104 31, 107 47, 104 62 C101 77, 94 92, 81 99 C67 107, 49 107, 34 101 C19 95, 9 82, 6 66 C3 50, 7 32, 18 20 C28 9, 41 5, 55 4 Z"
+                      fill="url(#waxGrad)"
+                    />
+                    <circle
+                      cx="55"
+                      cy="55"
+                      r="36"
+                      fill="none"
+                      stroke="#D88A82"
+                      stroke-opacity="0.45"
+                      stroke-width="1.6"
+                    />
+                    <circle
+                      cx="55"
+                      cy="55"
+                      r="31"
+                      fill="none"
+                      stroke="#5A1816"
+                      stroke-opacity="0.55"
+                      stroke-width="1"
+                    />
+                    <text
+                      x="55"
+                      y="66"
+                      text-anchor="middle"
+                      font-family="'Cormorant Garamond', Georgia, serif"
+                      font-style="italic"
+                      font-size="36"
+                      font-weight="600"
+                      fill="#F4DDD6"
+                      fill-opacity="0.92"
+                    >
+                      N
+                    </text>
+                  </svg>
+                </span>
+                <span class="wax-seal__label" id="waxSealLabel">
+                  Toca el sello de lacre para abrir la posdata
+                </span>
+              </button>
+
+              <div
+                id="postscriptCard"
+                class="postscript"
+                hidden
+                role="region"
+                aria-label="Posdata secreta"
+              >
+                <p class="postscript__title">P.D. — Un último secreto</p>
+                <p class="postscript__body">
+                  Guarda esta pequeña carta como un recuerdo de este cumpleaños. No importa
+                  cuántos días, meses o proyectos vengan después: siempre voy a celebrar tu
+                  vida, voy a admirar la mujer increíble que eres y voy a poner el corazón en
+                  todo lo que construyamos juntos. ¡Que tengas un cumpleaños inolvidable,
+                  Natalia!
+                </p>
+              </div>
+            </div>
+
+            <div class="colophon">
+              <span>Edición única en papel digital</span>
+              <span aria-hidden="true">·</span>
+              <span>Hecha con amor para Natalia</span>
+            </div>
+          </footer>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- Visor limpio para la fotografía -->
+  <div
+    class="lightbox"
+    id="photoLightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Fotografía ampliada"
+    hidden
+  >
+    <div class="lightbox__backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox__content">
+      <button
+        type="button"
+        class="lightbox__close"
+        id="closeLightboxBtn"
+        aria-label="Cerrar foto"
+      >
+        ×
+      </button>
+      <img
+        src="assets/natalia.jpg"
+        alt="Natalia y yo sonriendo juntos bajo la luz dorada del atardecer"
+        class="lightbox__img"
+      />
+      <p class="lightbox__caption">
+        Bajo nuestra luz dorada — feliz cumpleaños, Natalia.
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
