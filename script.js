@@ -53,7 +53,94 @@
   });
 
   /* ------------------------------------------------------------------------
-     4. Sello de lacre y posdata secreta + delicada lluvia de papel dorado
+     4. Regalo animado con ramo de flores ("Te quiero mucho")
+     ------------------------------------------------------------------------ */
+  const giftStage = document.getElementById("giftStage");
+  const giftTriggerBtn = document.getElementById("giftTriggerBtn");
+  const giftPrompt = document.getElementById("giftPrompt");
+  const replayGiftBtn = document.getElementById("replayGiftBtn");
+
+  const openGiftBox = () => {
+    if (!giftStage || !giftTriggerBtn) return;
+    const alreadyOpen = giftStage.classList.contains("is-opened");
+    if (alreadyOpen) return;
+
+    giftStage.classList.add("is-opened");
+    giftTriggerBtn.setAttribute("aria-expanded", "true");
+    if (giftPrompt) {
+      giftPrompt.textContent = "Un ramo hecho para ti que nunca pierde su color.";
+    }
+    if (replayGiftBtn) {
+      replayGiftBtn.hidden = false;
+    }
+    if (!prefersReducedMotion) {
+      launchPaperPetals(52);
+    }
+  };
+
+  if (giftTriggerBtn && giftStage) {
+    giftTriggerBtn.addEventListener("click", openGiftBox);
+  }
+
+  if (replayGiftBtn && giftStage && giftTriggerBtn) {
+    replayGiftBtn.addEventListener("click", () => {
+      giftStage.classList.remove("is-opened");
+      giftTriggerBtn.setAttribute("aria-expanded", "false");
+      if (giftPrompt) {
+        giftPrompt.textContent =
+          "Toca la caja para desatar el lazo y descubrir lo que guarda adentro.";
+      }
+      replayGiftBtn.hidden = true;
+      // Volver a abrir suavemente para disfrutar la animación completa
+      window.setTimeout(() => {
+        openGiftBox();
+      }, 420);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Velita de cumpleaños interactiva ("Pide un deseo y sopla la vela")
+     ------------------------------------------------------------------------ */
+  const candleStage = document.getElementById("candleStage");
+  const candleBtn = document.getElementById("candleBtn");
+  const candleBtnLabel = document.getElementById("candleBtnLabel");
+  const wishBlessing = document.getElementById("wishBlessing");
+  const relightCandleBtn = document.getElementById("relightCandleBtn");
+
+  const setCandleBlown = (blown) => {
+    if (!candleStage || !candleBtn) return;
+    candleStage.classList.toggle("is-blown", blown);
+    candleBtn.setAttribute("aria-pressed", String(blown));
+    if (candleBtnLabel) {
+      candleBtnLabel.textContent = blown
+        ? "Vela soplada — deseo en camino"
+        : "Tocar para soplar la vela";
+    }
+    if (wishBlessing) {
+      wishBlessing.hidden = !blown;
+    }
+    if (blown && !prefersReducedMotion) {
+      launchPaperPetals(28);
+    }
+  };
+
+  if (candleBtn && candleStage) {
+    candleBtn.addEventListener("click", () => {
+      const isBlown = candleStage.classList.contains("is-blown");
+      if (!isBlown) {
+        setCandleBlown(true);
+      }
+    });
+  }
+
+  if (relightCandleBtn) {
+    relightCandleBtn.addEventListener("click", () => {
+      setCandleBlown(false);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Sello de lacre y posdata secreta + delicada lluvia de papel dorado
      ------------------------------------------------------------------------ */
   const waxSealBtn = document.getElementById("waxSealBtn");
   const waxSealLabel = document.getElementById("waxSealLabel");
@@ -75,7 +162,7 @@
 
       if (willOpen && !sealCelebrated && !prefersReducedMotion) {
         sealCelebrated = true;
-        launchPaperPetals();
+        launchPaperPetals(42);
       }
     });
   }
@@ -110,13 +197,20 @@
   });
 
   /* ------------------------------------------------------------------------
-     6. Animación poética de pétalos / papel dorado
+     8. Animación poética de pétalos / papel dorado
      ------------------------------------------------------------------------ */
-  function launchPaperPetals() {
+  let activePetalFrame = 0;
+
+  function launchPaperPetals(count = 42) {
     const canvas = document.getElementById("petalCanvas");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
+    if (activePetalFrame) {
+      cancelAnimationFrame(activePetalFrame);
+      activePetalFrame = 0;
+    }
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const resize = () => {
@@ -134,7 +228,7 @@
       "rgba(235, 211, 184, 0.8)"
     ];
 
-    const particles = Array.from({ length: 42 }, () => ({
+    const particles = Array.from({ length: count }, () => ({
       x: Math.random() * window.innerWidth,
       y: -20 - Math.random() * window.innerHeight * 0.45,
       size: 4 + Math.random() * 6,
@@ -175,12 +269,13 @@
       });
 
       if (elapsed < duration) {
-        requestAnimationFrame(frame);
+        activePetalFrame = requestAnimationFrame(frame);
       } else {
         ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        activePetalFrame = 0;
       }
     };
 
-    requestAnimationFrame(frame);
+    activePetalFrame = requestAnimationFrame(frame);
   }
 })();

@@ -313,6 +313,489 @@
             </div>
           </section>
 
+          <!-- Separador tipográfico -->
+          <div class="editorial-divider reveal" aria-hidden="true">
+            <span class="editorial-divider__line"></span>
+            <span class="editorial-divider__mark">✦</span>
+            <span class="editorial-divider__line"></span>
+          </div>
+
+          <!-- Regalo animado con ramo de flores en código -->
+          <section class="gift-section reveal" aria-labelledby="gift-heading">
+            <div class="gift-section__header">
+              <p class="section-eyebrow">Un detalle hecho en código y papel</p>
+              <h2 id="gift-heading" class="section-heading">Un pequeño regalo para ti</h2>
+              <p class="gift-section__sub" id="giftPrompt">
+                Toca la caja para desatar el lazo y descubrir lo que guarda adentro.
+              </p>
+            </div>
+
+            <div class="gift-stage" id="giftStage">
+              <!-- Tarjeta flotante que brota sobre las flores -->
+              <div class="gift-banner" id="giftBanner" aria-live="polite">
+                <span class="gift-banner__eyebrow">Para ti, siempre</span>
+                <p class="gift-banner__phrase">Te quiero mucho</p>
+                <p class="gift-banner__note">
+                  Estas flores nunca se marchitan — como mis ganas de verte siempre feliz.
+                </p>
+              </div>
+
+              <!-- Escena interactiva SVG: caja artesanal + ramo botánico animado -->
+              <button
+                type="button"
+                class="gift-trigger"
+                id="giftTriggerBtn"
+                aria-expanded="false"
+                aria-controls="giftBanner"
+                aria-label="Abrir regalo de flores animadas para Natalia"
+              >
+                <svg
+                  class="gift-svg"
+                  viewBox="0 0 380 390"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  role="img"
+                  aria-label="Caja de regalo artesanal de la que brota un ramo de flores"
+                >
+                  <defs>
+                    <linearGradient id="boxPaper" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#FCF7EE" />
+                      <stop offset="55%" stop-color="#F2E6D3" />
+                      <stop offset="100%" stop-color="#E5D3B8" />
+                    </linearGradient>
+                    <linearGradient id="lidPaper" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#FFFBF3" />
+                      <stop offset="100%" stop-color="#EADAC2" />
+                    </linearGradient>
+                    <linearGradient id="ribbonCrimson" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#BA4D47" />
+                      <stop offset="55%" stop-color="#9A3633" />
+                      <stop offset="100%" stop-color="#762220" />
+                    </linearGradient>
+                    <linearGradient id="ribbonGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#D9A75E" />
+                      <stop offset="50%" stop-color="#F0CE91" />
+                      <stop offset="100%" stop-color="#C4893F" />
+                    </linearGradient>
+                    <radialGradient id="bouquetGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#F2C88B" stop-opacity="0.34" />
+                      <stop offset="60%" stop-color="#DFA58D" stop-opacity="0.12" />
+                      <stop offset="100%" stop-color="#FAF5EB" stop-opacity="0" />
+                    </radialGradient>
+                    <clipPath id="bouquetClip">
+                      <rect x="0" y="0" width="380" height="270" />
+                    </clipPath>
+                  </defs>
+
+                  <!-- Halo cálido detrás del ramo cuando florece -->
+                  <circle class="bouquet-glow" cx="190" cy="158" r="126" fill="url(#bouquetGlow)" />
+
+                  <!-- Sombra sobre el papel -->
+                  <ellipse cx="190" cy="364" rx="94" ry="12" fill="#4E3826" fill-opacity="0.13" />
+
+                  <!-- Interior oscuro de la caja (visible al abrir) -->
+                  <rect
+                    class="gift-box-interior"
+                    x="116"
+                    y="249"
+                    width="148"
+                    height="22"
+                    rx="3"
+                    fill="#5C3F2D"
+                  />
+
+                  <!-- Ramo botánico animado que nace desde dentro de la caja -->
+                  <g class="gift-bouquet" clip-path="url(#bouquetClip)">
+                    <g class="bouquet-sway">
+                      <!-- Tallos botánicos que crecen hacia arriba -->
+                      <path
+                        class="stem stem--1"
+                        d="M190 270 C189 224, 192 178, 190 128"
+                        stroke="#55664B"
+                        stroke-width="3.2"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        class="stem stem--2"
+                        d="M182 270 C166 226, 146 188, 126 148"
+                        stroke="#5F7054"
+                        stroke-width="2.8"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        class="stem stem--3"
+                        d="M198 270 C214 226, 234 188, 254 148"
+                        stroke="#5F7054"
+                        stroke-width="2.8"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        class="stem stem--4"
+                        d="M174 270 C145 238, 114 210, 86 186"
+                        stroke="#6C7D60"
+                        stroke-width="2.3"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        class="stem stem--5"
+                        d="M206 270 C235 238, 266 210, 294 186"
+                        stroke="#6C7D60"
+                        stroke-width="2.3"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        class="stem stem--6"
+                        d="M186 270 C172 212, 160 156, 148 98"
+                        stroke="#6C7E62"
+                        stroke-width="1.9"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        class="stem stem--7"
+                        d="M194 270 C208 212, 220 156, 232 98"
+                        stroke="#6C7E62"
+                        stroke-width="1.9"
+                        stroke-linecap="round"
+                      />
+
+                      <!-- Hojas de eucalipto y follaje salvia -->
+                      <g class="leaf leaf--1" transform="translate(168 216)">
+                        <path d="M0 0 C-18 -6, -28 -22, -14 -28 C-2 -24, 4 -10, 0 0 Z" fill="#6D7F61" />
+                        <path d="M0 0 L-13 -21" stroke="#4D5C43" stroke-width="0.9" stroke-opacity="0.55" />
+                      </g>
+                      <g class="leaf leaf--2" transform="translate(212 216)">
+                        <path d="M0 0 C18 -6, 28 -22, 14 -28 C2 -24, -4 -10, 0 0 Z" fill="#6D7F61" />
+                        <path d="M0 0 L13 -21" stroke="#4D5C43" stroke-width="0.9" stroke-opacity="0.55" />
+                      </g>
+                      <g class="leaf leaf--3" transform="translate(154 176)">
+                        <path d="M0 0 C-20 -4, -30 -16, -18 -24 C-6 -22, 2 -10, 0 0 Z" fill="#7D9070" />
+                      </g>
+                      <g class="leaf leaf--4" transform="translate(226 176)">
+                        <path d="M0 0 C20 -4, 30 -16, 18 -24 C6 -22, -2 -10, 0 0 Z" fill="#7D9070" />
+                      </g>
+                      <g class="leaf leaf--5" transform="translate(148 118)">
+                        <ellipse cx="-10" cy="-6" rx="10" ry="6.5" transform="rotate(-26 -10 -6)" fill="#879A7B" />
+                        <ellipse cx="9" cy="-14" rx="9" ry="5.8" transform="rotate(24 9 -14)" fill="#788C6B" />
+                        <ellipse cx="-2" cy="-24" rx="7.5" ry="5" transform="rotate(-10 -2 -24)" fill="#96A88A" />
+                      </g>
+                      <g class="leaf leaf--6" transform="translate(232 118)">
+                        <ellipse cx="10" cy="-6" rx="10" ry="6.5" transform="rotate(26 10 -6)" fill="#879A7B" />
+                        <ellipse cx="-9" cy="-14" rx="9" ry="5.8" transform="rotate(-24 -9 -14)" fill="#788C6B" />
+                        <ellipse cx="2" cy="-24" rx="7.5" ry="5" transform="rotate(10 2 -24)" fill="#96A88A" />
+                      </g>
+                      <g class="leaf leaf--7" transform="translate(122 214)">
+                        <path d="M0 0 C-18 -2, -28 8, -16 15 C-6 14, 2 6, 0 0 Z" fill="#5D6F52" />
+                      </g>
+                      <g class="leaf leaf--8" transform="translate(258 214)">
+                        <path d="M0 0 C18 -2, 28 8, 16 15 C6 14, -2 6, 0 0 Z" fill="#5D6F52" />
+                      </g>
+
+                      <!-- Flor dorada izquierda (hora dorada) -->
+                      <g class="bloom bloom--4" transform="translate(86 184)">
+                        <g class="bloom__petals">
+                          <ellipse cx="0" cy="-13" rx="8.5" ry="12" fill="#D59543" />
+                          <ellipse cx="12" cy="-4" rx="8.5" ry="12" transform="rotate(72 12 -4)" fill="#DC9F4D" />
+                          <ellipse cx="8" cy="11" rx="8.5" ry="12" transform="rotate(144 8 11)" fill="#CE8E3D" />
+                          <ellipse cx="-8" cy="11" rx="8.5" ry="12" transform="rotate(216 -8 11)" fill="#E2AA5A" />
+                          <ellipse cx="-12" cy="-4" rx="8.5" ry="12" transform="rotate(288 -12 -4)" fill="#D79746" />
+                          <circle cx="0" cy="0" r="8.5" fill="#F2CD82" />
+                          <circle cx="0" cy="0" r="4.2" fill="#8C4E22" />
+                        </g>
+                      </g>
+
+                      <!-- Flor dorada derecha -->
+                      <g class="bloom bloom--5" transform="translate(294 184)">
+                        <g class="bloom__petals">
+                          <ellipse cx="0" cy="-13" rx="8.5" ry="12" fill="#D59543" />
+                          <ellipse cx="12" cy="-4" rx="8.5" ry="12" transform="rotate(72 12 -4)" fill="#DC9F4D" />
+                          <ellipse cx="8" cy="11" rx="8.5" ry="12" transform="rotate(144 8 11)" fill="#CE8E3D" />
+                          <ellipse cx="-8" cy="11" rx="8.5" ry="12" transform="rotate(216 -8 11)" fill="#E2AA5A" />
+                          <ellipse cx="-12" cy="-4" rx="8.5" ry="12" transform="rotate(288 -12 -4)" fill="#D79746" />
+                          <circle cx="0" cy="0" r="8.5" fill="#F2CD82" />
+                          <circle cx="0" cy="0" r="4.2" fill="#8C4E22" />
+                        </g>
+                      </g>
+
+                      <!-- Rosa rubor izquierda -->
+                      <g class="bloom bloom--2" transform="translate(126 146)">
+                        <g class="bloom__petals">
+                          <circle cx="0" cy="-13" r="13.5" fill="#C96B64" />
+                          <circle cx="13" cy="-4" r="13.5" fill="#D47B73" />
+                          <circle cx="8" cy="11" r="13.5" fill="#C3645D" />
+                          <circle cx="-8" cy="11" r="13.5" fill="#D0746C" />
+                          <circle cx="-13" cy="-4" r="13.5" fill="#DA857C" />
+                          <circle cx="0" cy="-5" r="10" fill="#E6A196" />
+                          <circle cx="6" cy="4" r="9.5" fill="#E2988D" />
+                          <circle cx="-6" cy="4" r="9.5" fill="#ECADA2" />
+                          <circle cx="0" cy="1" r="7" fill="#F4C7BC" />
+                          <path d="M-4 1 C-4 -3, 3 -4, 4 0 C4 4, -2 5, -2 1" stroke="#B6554E" stroke-width="1.3" stroke-linecap="round" fill="none" />
+                        </g>
+                      </g>
+
+                      <!-- Rosa terracota derecha -->
+                      <g class="bloom bloom--3" transform="translate(254 146)">
+                        <g class="bloom__petals">
+                          <circle cx="0" cy="-13" r="13.5" fill="#9E3B38" />
+                          <circle cx="13" cy="-4" r="13.5" fill="#AE4743" />
+                          <circle cx="8" cy="11" r="13.5" fill="#933230" />
+                          <circle cx="-8" cy="11" r="13.5" fill="#A9423E" />
+                          <circle cx="-13" cy="-4" r="13.5" fill="#B9544E" />
+                          <circle cx="0" cy="-5" r="10" fill="#CC6E66" />
+                          <circle cx="6" cy="4" r="9.5" fill="#C4635C" />
+                          <circle cx="-6" cy="4" r="9.5" fill="#D77C74" />
+                          <circle cx="0" cy="1" r="7" fill="#E6A197" />
+                          <path d="M-4 1 C-4 -3, 3 -4, 4 0 C4 4, -2 5, -2 1" stroke="#852927" stroke-width="1.3" stroke-linecap="round" fill="none" />
+                        </g>
+                      </g>
+
+                      <!-- Rosa protagonista central -->
+                      <g class="bloom bloom--1" transform="translate(190 120)">
+                        <g class="bloom__petals">
+                          <circle cx="0" cy="-17" r="16.5" fill="#9B3532" />
+                          <circle cx="16" cy="-5" r="16.5" fill="#AE4440" />
+                          <circle cx="10" cy="14" r="16.5" fill="#8E2D2B" />
+                          <circle cx="-10" cy="14" r="16.5" fill="#A53E3B" />
+                          <circle cx="-16" cy="-5" r="16.5" fill="#B9514B" />
+                          <circle cx="0" cy="-8" r="13" fill="#CE6A62" />
+                          <circle cx="9" cy="4" r="12.5" fill="#C76159" />
+                          <circle cx="-9" cy="4" r="12.5" fill="#D8786F" />
+                          <circle cx="0" cy="2" r="9.5" fill="#E89D93" />
+                          <circle cx="0" cy="1" r="5.5" fill="#F3C3B7" />
+                          <path d="M-4.5 1 C-4.5 -3.5, 4 -4.5, 4.5 0.5 C4.5 4.5, -2.5 5.5, -2.5 1" stroke="#8F2E2B" stroke-width="1.4" stroke-linecap="round" fill="none" />
+                        </g>
+                      </g>
+
+                      <!-- Capullos y destellos dorados alrededor del ramo -->
+                      <g class="bouquet-sparkles">
+                        <circle class="sparkle sparkle--1" cx="158" cy="122" r="3.4" fill="#F4EFE4" stroke="#D5A664" stroke-width="1" />
+                        <circle class="sparkle sparkle--2" cx="224" cy="120" r="3.4" fill="#F4EFE4" stroke="#D5A664" stroke-width="1" />
+                        <circle class="sparkle sparkle--3" cx="106" cy="158" r="2.8" fill="#F2CD82" />
+                        <circle class="sparkle sparkle--4" cx="274" cy="158" r="2.8" fill="#F2CD82" />
+                        <path class="sparkle sparkle--5" d="M190 74 L192 80 L198 82 L192 84 L190 90 L188 84 L182 82 L188 80 Z" fill="#C88E46" />
+                        <path class="sparkle sparkle--6" d="M116 110 L117.5 114 L121.5 115.5 L117.5 117 L116 121 L114.5 117 L110.5 115.5 L114.5 114 Z" fill="#C88E46" />
+                        <path class="sparkle sparkle--7" d="M264 110 L265.5 114 L269.5 115.5 L265.5 117 L264 121 L262.5 117 L258.5 115.5 L262.5 114 Z" fill="#C88E46" />
+                      </g>
+                    </g>
+                  </g>
+
+                  <!-- Cuerpo de la caja de regalo (delante de los tallos) -->
+                  <g class="gift-box-base">
+                    <rect
+                      x="112"
+                      y="258"
+                      width="156"
+                      height="100"
+                      rx="4"
+                      fill="url(#boxPaper)"
+                      stroke="#CDB99E"
+                      stroke-width="1.2"
+                    />
+                    <!-- Línea interior sutil tipo papelería fina -->
+                    <rect
+                      x="119"
+                      y="265"
+                      width="142"
+                      height="86"
+                      rx="2"
+                      stroke="#C9B497"
+                      stroke-opacity="0.55"
+                      stroke-width="0.8"
+                    />
+                    <!-- Cinta vertical carmesí con filo dorado -->
+                    <rect x="176" y="258" width="28" height="100" fill="url(#ribbonCrimson)" />
+                    <line x1="179" y1="258" x2="179" y2="358" stroke="url(#ribbonGold)" stroke-width="0.9" stroke-opacity="0.7" />
+                    <line x1="201" y1="258" x2="201" y2="358" stroke="url(#ribbonGold)" stroke-width="0.9" stroke-opacity="0.7" />
+                    <!-- Sombra proyectada justo bajo la tapa -->
+                    <rect x="112" y="258" width="156" height="8" fill="#5E422E" fill-opacity="0.11" />
+                  </g>
+
+                  <!-- Tapa de la caja + moño de seda + etiqueta (se levanta al abrir) -->
+                  <g class="gift-lid">
+                    <!-- Moño izquierdo y derecho -->
+                    <path
+                      d="M190 227 C174 202, 134 196, 139 218 C142 231, 174 232, 190 228 Z"
+                      fill="url(#ribbonCrimson)"
+                      stroke="#7A2422"
+                      stroke-width="0.8"
+                    />
+                    <path
+                      d="M190 227 C206 202, 246 196, 241 218 C238 231, 206 232, 190 228 Z"
+                      fill="url(#ribbonCrimson)"
+                      stroke="#7A2422"
+                      stroke-width="0.8"
+                    />
+                    <!-- Pliegues interiores del moño -->
+                    <path d="M184 226 C168 212, 150 212, 151 220 C152 225, 170 227, 184 226 Z" fill="#6F1F1D" fill-opacity="0.4" />
+                    <path d="M196 226 C212 212, 230 212, 229 220 C228 225, 210 227, 196 226 Z" fill="#6F1F1D" fill-opacity="0.4" />
+                    <!-- Nudo central -->
+                    <rect x="181" y="218" width="18" height="14" rx="5" fill="#B54944" stroke="#7A2422" stroke-width="0.8" />
+
+                    <!-- Tapa de papel -->
+                    <rect
+                      x="104"
+                      y="228"
+                      width="172"
+                      height="33"
+                      rx="4"
+                      fill="url(#lidPaper)"
+                      stroke="#C9B498"
+                      stroke-width="1.2"
+                    />
+                    <rect x="176" y="228" width="28" height="33" fill="url(#ribbonCrimson)" />
+                    <line x1="179" y1="228" x2="179" y2="261" stroke="url(#ribbonGold)" stroke-width="0.9" stroke-opacity="0.7" />
+                    <line x1="201" y1="228" x2="201" y2="261" stroke="url(#ribbonGold)" stroke-width="0.9" stroke-opacity="0.7" />
+
+                    <!-- Etiqueta colgante de papel "Para Natalia" -->
+                    <g class="gift-tag" transform="translate(216 238)">
+                      <path d="M-12 -6 C-4 -2, 0 2, 3 8" stroke="#C4893F" stroke-width="1" fill="none" />
+                      <g transform="rotate(14)">
+                        <rect x="0" y="6" width="56" height="24" rx="2" fill="#FFFDF8" stroke="#C9B498" stroke-width="0.9" />
+                        <circle cx="6" cy="18" r="1.8" fill="#C4893F" />
+                        <text
+                          x="31"
+                          y="21"
+                          text-anchor="middle"
+                          font-family="'Caveat', cursive"
+                          font-size="11.5"
+                          fill="#7A2A28"
+                        >
+                          Natalia
+                        </text>
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+
+                <span class="gift-trigger__cta" id="giftCtaText">Abrir regalo</span>
+              </button>
+
+              <button type="button" class="subtle-replay-btn" id="replayGiftBtn" hidden>
+                Volver a abrir el regalo
+              </button>
+            </div>
+          </section>
+
+          <!-- Algo bonito extra: velita de cumpleaños para pedir un deseo -->
+          <section class="candle-section reveal" aria-labelledby="candle-heading">
+            <p class="section-eyebrow">Un instante para ti</p>
+            <h2 id="candle-heading" class="section-heading">Pide un deseo y sopla la vela</h2>
+            <p class="candle-section__sub">
+              Cierra un segundo los ojos, piensa en algo hermoso para este año y toca la llama.
+            </p>
+
+            <div class="candle-stage" id="candleStage">
+              <button
+                type="button"
+                class="candle-trigger"
+                id="candleBtn"
+                aria-pressed="false"
+                aria-label="Soplar la velita de cumpleaños y pedir un deseo"
+              >
+                <svg
+                  class="candle-svg"
+                  viewBox="0 0 180 215"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  role="img"
+                  aria-label="Velita ilustrada de cumpleaños con llama parpadeante"
+                >
+                  <defs>
+                    <radialGradient id="flameAura" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#F6C86E" stop-opacity="0.58" />
+                      <stop offset="55%" stop-color="#E59B49" stop-opacity="0.18" />
+                      <stop offset="100%" stop-color="#FAF5EB" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="flameOuter" x1="50%" y1="0%" x2="50%" y2="100%">
+                      <stop offset="0%" stop-color="#FFF2B8" />
+                      <stop offset="48%" stop-color="#E8A23F" />
+                      <stop offset="100%" stop-color="#B94B38" />
+                    </linearGradient>
+                    <linearGradient id="waxBody" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#EFE3CE" />
+                      <stop offset="40%" stop-color="#FFFBF3" />
+                      <stop offset="100%" stop-color="#E2D1B7" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Estrellitas que brillan al soplar la vela -->
+                  <g class="wish-stars" aria-hidden="true">
+                    <path class="wish-star wish-star--1" d="M52 54 L54 60 L60 62 L54 64 L52 70 L50 64 L44 62 L50 60 Z" fill="#C88E46" />
+                    <path class="wish-star wish-star--2" d="M128 46 L130 51 L135 53 L130 55 L128 60 L126 55 L121 53 L126 51 Z" fill="#9E3E3B" />
+                    <path class="wish-star wish-star--3" d="M116 86 L117.5 90 L121.5 91.5 L117.5 93 L116 97 L114.5 93 L110.5 91.5 L114.5 90 Z" fill="#C88E46" />
+                    <circle class="wish-star wish-star--4" cx="62" cy="92" r="2.3" fill="#D59A4E" />
+                  </g>
+
+                  <!-- Voluta de humo que sube suavemente cuando se apaga -->
+                  <g class="candle-smoke" aria-hidden="true">
+                    <path
+                      class="candle-smoke__path"
+                      d="M90 80 C84 68, 97 58, 89 44 C82 32, 95 22, 88 10"
+                      stroke="#9A897A"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      fill="none"
+                    />
+                  </g>
+
+                  <!-- Llama animada + aura cálida -->
+                  <g class="candle-flame">
+                    <circle class="candle-flame__aura" cx="90" cy="60" r="44" fill="url(#flameAura)" />
+                    <path
+                      class="candle-flame__outer"
+                      d="M90 34 C99 48, 102 60, 98 69 C96 74, 93 77, 90 77 C87 77, 84 74, 82 69 C78 60, 81 48, 90 34 Z"
+                      fill="url(#flameOuter)"
+                    />
+                    <path
+                      class="candle-flame__inner"
+                      d="M90 50 C94 58, 95 65, 93 70 C92 73, 91 74, 90 74 C89 74, 88 73, 87 70 C85 65, 86 58, 90 50 Z"
+                      fill="#FFFDF2"
+                    />
+                  </g>
+
+                  <!-- Pabilo -->
+                  <path d="M90 76 L90 87" stroke="#3D2D24" stroke-width="2" stroke-linecap="round" />
+
+                  <!-- Cuerpo de la vela de cera -->
+                  <rect x="74" y="86" width="32" height="90" rx="5" fill="url(#waxBody)" stroke="#CBB79C" stroke-width="1" />
+                  <!-- Gotas suaves de cera -->
+                  <path
+                    d="M75 92 C78 96, 80 107, 83 107 C86 107, 87 98, 91 98 C95 98, 96 112, 99 112 C102 112, 103 99, 105 94"
+                    fill="#FFFBF2"
+                    stroke="#D6C4AA"
+                    stroke-width="0.9"
+                  />
+                  <!-- Cintita delicada rodeando la vela -->
+                  <rect x="74" y="138" width="32" height="9" fill="#9E3E3B" fill-opacity="0.88" />
+                  <circle cx="90" cy="142.5" r="2.2" fill="#E8BE72" />
+
+                  <!-- Platito de porcelana -->
+                  <ellipse cx="90" cy="186" rx="52" ry="9" fill="#4E3826" fill-opacity="0.1" />
+                  <path d="M48 176 C56 188, 124 188, 132 176 Z" fill="#F2E8D8" stroke="#C8B49A" stroke-width="1" />
+                  <ellipse cx="90" cy="176" rx="42" ry="7" fill="#FFFDF8" stroke="#C8B49A" stroke-width="1" />
+                </svg>
+                <span class="candle-trigger__label" id="candleBtnLabel">Tocar para soplar la vela</span>
+              </button>
+
+              <div class="wish-blessing" id="wishBlessing" hidden role="status" aria-live="polite">
+                <p class="wish-blessing__title">Deseo guardado en el corazón ✨</p>
+                <p class="wish-blessing__text">
+                  Que todo lo que acabas de pedir se haga realidad en este nuevo año — y que yo
+                  tenga la alegría de caminar cerca para verlo cumplirse contigo.
+                </p>
+                <button type="button" class="subtle-replay-btn" id="relightCandleBtn">
+                  Encender la vela otra vez
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Separador tipográfico -->
+          <div class="editorial-divider reveal" aria-hidden="true">
+            <span class="editorial-divider__line"></span>
+            <span class="editorial-divider__mark">✦</span>
+            <span class="editorial-divider__line"></span>
+          </div>
+
           <!-- Firma y sello de lacre interactivo -->
           <footer class="letter-closing reveal">
             <p class="letter-closing__farewell">
