@@ -255,7 +255,7 @@ body {
 
 .photo-mount {
   margin: 0 auto clamp(38px, 6vw, 56px);
-  max-width: 540px;
+  max-width: 360px;
 }
 
 .photo-mount__frame {
@@ -325,8 +325,9 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 576 / 430;
+  aspect-ratio: 498 / 887;
   object-fit: cover;
+  object-position: center top;
   filter: contrast(1.02) saturate(1.03);
   transition: transform 650ms var(--ease-editorial);
 }
