@@ -154,16 +154,6 @@ body {
   overflow: hidden;
 }
 
-/* Textura táctil de fibras de papel */
-.paper-sheet__grain {
-  position: absolute;
-  inset: 0;
-  opacity: 0.045;
-  filter: url(#paperGrain);
-  pointer-events: none;
-  z-index: 1;
-}
-
 /* Marco tipográfico doble tipo imprenta fina */
 .paper-sheet__inner {
   position: relative;
@@ -806,8 +796,7 @@ body {
 .lightbox__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(31, 22, 16, 0.8);
-  backdrop-filter: blur(4px);
+  background: rgba(31, 22, 16, 0.84);
 }
 
 .lightbox__content {
@@ -861,18 +850,12 @@ body {
 }
 
 /* ==========================================================================
-   Aparición suave al leer
+   Renderizado inmediato sin demoras de scroll
    ========================================================================== */
 
 .reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 720ms var(--ease-editorial), transform 720ms var(--ease-editorial);
-}
-
-.reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 /* ==========================================================================

@@ -6,7 +6,7 @@
   <title>Feliz cumpleaños, Natalia — Una carta con amor</title>
   <meta
     name="description"
-    content="Una carta editorial en papel cálido para celebrar el cumpleaños de Natalia, con amor, deseos para todo lo que construiremos juntos y alegría junto a su familia."
+    content="Una carta escrita con todo mi amor para celebrar el cumpleaños de Natalia."
   />
 
   <!-- Open Graph para vista previa bonita al compartir por WhatsApp -->
@@ -14,7 +14,7 @@
   <meta property="og:title" content="Feliz cumpleaños, Natalia" />
   <meta
     property="og:description"
-    content="Una pequeña edición en papel para celebrar tu vida, tu luz y todo lo hermoso que vamos a construir juntos."
+    content="Una carta escrita con todo mi amor para celebrar tu vida, tu luz y todo lo hermoso que vamos a construir juntos."
   />
   <meta
     property="og:image"
@@ -43,39 +43,14 @@
     <div class="reading-thread__bar" id="readingProgress"></div>
   </div>
 
-  <!-- Capa sutil de textura orgánica de papel (SVG filter) -->
-  <svg class="svg-defs" aria-hidden="true" focusable="false">
-    <defs>
-      <filter id="paperGrain">
-        <feTurbulence
-          type="fractalNoise"
-          baseFrequency="0.82"
-          numOctaves="4"
-          stitchTiles="stitch"
-        />
-        <feColorMatrix type="saturate" values="0" />
-      </filter>
-    </defs>
-  </svg>
-
-  <!-- Lienzo para pétalos de papel dorado al abrir el sello -->
+  <!-- Lienzo para pétalos de papel dorado al abrir el regalo o el sello -->
   <canvas id="petalCanvas" class="petal-canvas" aria-hidden="true"></canvas>
 
   <main class="desk-surface">
     <div class="paper-stack">
       <article class="paper-sheet" aria-labelledby="main-title">
-        <div class="paper-sheet__grain" aria-hidden="true"></div>
         <div class="paper-sheet__inner">
-          <!-- Folio superior estilo edición impresa -->
           <header class="masthead">
-            <div class="folio-bar" aria-label="Encabezado de edición">
-              <span class="folio-bar__item">Edición Especial</span>
-              <span class="folio-bar__dot" aria-hidden="true">·</span>
-              <span class="folio-bar__item folio-bar__item--center">Carta de Cumpleaños</span>
-              <span class="folio-bar__dot folio-bar__dot--second" aria-hidden="true">·</span>
-              <span class="folio-bar__item folio-bar__item--last">Para Natalia</span>
-            </div>
-
             <div class="masthead__botanical" aria-hidden="true">
               <svg viewBox="0 0 180 42" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path
@@ -135,7 +110,7 @@
           </header>
 
           <!-- Fotografía impresa y montada con cinta washi -->
-          <figure class="photo-mount reveal" id="photoMount">
+          <figure class="photo-mount" id="photoMount">
             <div class="photo-mount__frame">
               <span class="washi-tape washi-tape--left" aria-hidden="true"></span>
               <span class="washi-tape washi-tape--right" aria-hidden="true"></span>
@@ -152,6 +127,8 @@
                   class="photo-mount__img"
                   width="576"
                   height="430"
+                  fetchpriority="high"
+                  decoding="sync"
                 />
                 <span class="photo-mount__vignette" aria-hidden="true"></span>
               </button>
@@ -246,7 +223,7 @@
           <!-- Tres notas dobladas interactivas -->
           <section class="wishes-section reveal" aria-labelledby="wishes-heading">
             <div class="wishes-section__header">
-              <p class="section-eyebrow">Pequeños recuerdos en papel</p>
+              <p class="section-eyebrow">Para este nuevo año</p>
               <h2 id="wishes-heading" class="section-heading">Tres deseos doblados para ti</h2>
               <p class="wishes-section__sub">
                 Toca cada nota para desdoblarla y leer un deseo especial para tu nuevo año.
@@ -323,7 +300,7 @@
           <!-- Regalo animado con ramo de flores en código -->
           <section class="gift-section reveal" aria-labelledby="gift-heading">
             <div class="gift-section__header">
-              <p class="section-eyebrow">Un detalle hecho en código y papel</p>
+              <p class="section-eyebrow">Con mucho cariño</p>
               <h2 id="gift-heading" class="section-heading">Un pequeño regalo para ti</h2>
               <p class="gift-section__sub" id="giftPrompt">
                 Toca la caja para desatar el lazo y descubrir lo que guarda adentro.
@@ -884,12 +861,6 @@
                   Natalia!
                 </p>
               </div>
-            </div>
-
-            <div class="colophon">
-              <span>Edición única en papel digital</span>
-              <span aria-hidden="true">·</span>
-              <span>Hecha con amor para Natalia</span>
             </div>
           </footer>
         </div>
